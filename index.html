@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -8,35 +9,44 @@
 <title>OAK Mobile — Meeting</title>
 <style>
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
-  body { margin: 0; background: #f2f3f5; color: #1f2328; font-size: 14px; padding-bottom: 30px; }
-  header { background: #918577; color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 10px; }
-  .btn-back { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); color: #fff; padding: 6px 12px; border-radius: 6px; font-weight: 700; font-size: 13px; cursor: pointer; display: none; }
-  .hdr-text { flex: 1; }
-  .hdr-title { margin: 0; font-size: 16px; font-weight: 700; }
-  .hdr-sub { font-size: 11px; opacity: 0.9; margin-top: 2px; }
-  .container { padding: 12px; max-width: 900px; margin: 0 auto; }
-  .home-grid { display: flex; flex-direction: column; gap: 14px; margin-top: 10px; }
-  .big-btn { background: #fff; border: 1px solid #dcdad7; border-left: 6px solid #918577; border-radius: 10px; padding: 20px 18px; text-align: left; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; align-items: center; gap: 14px; }
+  body { margin: 0; background: #f2f3f5; color: #1f2328; font-size: 13px; padding-bottom: 24px; }
+  header { background: #918577; color: #fff; padding: 12px 14px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 10px; }
+  .btn-back { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.45); color: #fff; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 12.5px; cursor: pointer; display: none; }
+  .hdr-text { flex: 1; min-width: 0; }
+  .hdr-title { margin: 0; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hdr-sub { font-size: 11px; opacity: 0.92; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .container { padding: 10px; max-width: 1100px; margin: 0 auto; }
+
+  /* Home 2 Tasti */
+  .home-grid { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+  .big-btn { background: #fff; border: 1px solid #dcdad7; border-left: 6px solid #918577; border-radius: 10px; padding: 18px 16px; text-align: left; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; align-items: center; gap: 14px; }
   .big-btn:active { transform: scale(0.98); background: #faf9f7; }
-  .big-icon { font-size: 30px; }
-  .big-title { font-size: 17px; font-weight: 700; color: #3d362e; display: block; }
-  .big-desc { font-size: 12.5px; color: #666; margin-top: 3px; display: block; }
-  .filter-box { background: #fff; padding: 10px; border-radius: 8px; border: 1px solid #dcdad7; margin-bottom: 12px; position: sticky; top: 62px; z-index: 90; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-  .search-inp { width: 100%; padding: 9px 11px; border: 1px solid #c5c8ce; border-radius: 6px; font-size: 14px; }
-  .filter-row { display: flex; gap: 6px; margin-top: 7px; flex-wrap: wrap; }
-  .filter-sel { flex: 1; min-width: 120px; padding: 7px 8px; border: 1px solid #c5c8ce; border-radius: 6px; font-size: 12.5px; background: #fff; }
-  .btn-clear { background: #4a4238; color: #fff; border: none; padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
-  .list-item { background: #fff; border: 1px solid #e1e3e6; border-radius: 8px; padding: 12px 14px; margin-bottom: 8px; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.04); display: flex; justify-content: space-between; align-items: center; }
-  .li-main { font-size: 15px; font-weight: 700; color: #1f4e78; }
-  .li-sub { font-size: 12.5px; color: #444; margin-top: 3px; }
-  .li-badge { background: #e8e4df; color: #4a4238; font-weight: 700; font-size: 12px; padding: 4px 9px; border-radius: 12px; white-space: nowrap; }
-  .group-hdr { background: #2f5597; color: #fff; padding: 9px 12px; border-radius: 6px; font-weight: 700; font-size: 13.5px; margin: 14px 0 7px 0; display: flex; justify-content: space-between; }
-  .detail-card { background: #fff; border: 1px solid #d8dce2; border-left: 4px solid #918577; border-radius: 7px; padding: 10px 12px; margin-bottom: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
-  .dc-row { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px dashed #eee; font-size: 12.5px; }
-  .dc-row:last-child { border-bottom: none; }
-  .dc-lbl { font-weight: 600; color: #5c636a; min-width: 115px; }
-  .dc-val { color: #1f2328; text-align: right; word-break: break-word; flex: 1; }
-  .dc-note { background: #eef4fc; color: #1f4e78; font-weight: 700; padding: 6px 8px; border-radius: 5px; margin-top: 6px; font-size: 13px; }
+  .big-icon { font-size: 28px; }
+  .big-title { font-size: 16px; font-weight: 700; color: #3d362e; display: block; }
+  .big-desc { font-size: 12px; color: #666; margin-top: 3px; display: block; }
+
+  /* Barra Filtri */
+  .filter-box { background: #fff; padding: 8px 10px; border-radius: 8px; border: 1px solid #dcdad7; margin-bottom: 10px; position: sticky; top: 54px; z-index: 90; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+  .search-inp { width: 100%; padding: 8px 10px; border: 1px solid #c5c8ce; border-radius: 6px; font-size: 13.5px; }
+  .filter-row { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+  .filter-sel { flex: 1; min-width: 110px; padding: 6px 8px; border: 1px solid #c5c8ce; border-radius: 6px; font-size: 12px; background: #fff; }
+  .btn-clear { background: #4a4238; color: #fff; border: none; padding: 6px 11px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+
+  /* Liste Livello 1 */
+  .list-item { background: #fff; border: 1px solid #e1e3e6; border-radius: 8px; padding: 11px 13px; margin-bottom: 7px; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.04); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .li-main { font-size: 14px; font-weight: 700; color: #1f4e78; }
+  .li-sub { font-size: 12px; color: #444; margin-top: 2px; }
+  .li-badge { background: #e8e4df; color: #4a4238; font-weight: 700; font-size: 11.5px; padding: 4px 8px; border-radius: 12px; white-space: nowrap; }
+
+  /* Vista Tabellare Compatta Raggruppata */
+  .tbl-wrap { background: #fff; border: 1px solid #cfd3d9; border-radius: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+  table { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 680px; }
+  th { background: #2f5597; color: #fff; padding: 7px 6px; text-align: left; font-size: 11px; white-space: nowrap; border-right: 1px solid #446cb3; position: sticky; top: 0; z-index: 10; }
+  td { padding: 6px 6px; border-bottom: 1px solid #e4e6ea; border-right: 1px solid #eceef2; vertical-align: top; }
+  tr.grp-row td { background: #d9e1f2; color: #1f4e78; font-weight: 700; font-size: 12px; padding: 7px 8px; border-top: 2px solid #918577; border-bottom: 1px solid #b4c6e7; }
+  tr.data-row:nth-child(even) td { background: #fafbfc; }
+  .td-note { font-weight: 700; color: #1f4e78; min-width: 160px; }
+  .td-art { min-width: 160px; }
 </style>
 </head>
 <body>
@@ -44,7 +54,7 @@
   <button class="btn-back" id="btnBack" onclick="tornaIndietro()">← Indietro</button>
   <div class="hdr-text">
     <h1 class="hdr-title" id="hdrTitle">OAK ITALY — MEETING</h1>
-    <div class="hdr-sub" id="hdrSub">Aggiornato: 16/12/2026 alle 10:34</div>
+    <div class="hdr-sub" id="hdrSub">Aggiornato: 16/12/2026 alle 10:49</div>
   </div>
 </header>
 <div class="container" id="appRoot"></div>
@@ -68,18 +78,18 @@ function renderHome() {
   vistaCorrente = "HOME";
   document.getElementById("btnBack").style.display = "none";
   document.getElementById("hdrTitle").textContent = "OAK ITALY — MEETING";
-  document.getElementById("hdrSub").textContent = "Fonte: Settimana 51.2 2026.xlsx [Meeting] (16/12/2026 alle 10:34)";
+  document.getElementById("hdrSub").textContent = "Fonte: Settimana 51.2 2026.xlsx [Meeting] (16/12/2026 alle 10:49)";
   document.getElementById("appRoot").innerHTML =
     '<div class="home-grid">' +
       '<div class="big-btn" onclick="renderListaCommesse()">' +
         '<div class="big-icon">📁</div>' +
         '<div><span class="big-title">1. Commesse per Posizione</span>' +
-        '<span class="big-desc">Elenco commesse, cliente e data consegna OV → Dettaglio per posizione</span></div>' +
+        '<span class="big-desc">Elenco commesse, cliente e data consegna OV → Tabella per posizione</span></div>' +
       '</div>' +
       '<div class="big-btn" onclick="renderListaFornitori()">' +
         '<div class="big-icon">🏭</div>' +
         '<div><span class="big-title">2. Per Fornitore</span>' +
-        '<span class="big-desc">Elenco fornitori OA → Dettaglio ordinato per data consegna fornitore</span></div>' +
+        '<span class="big-desc">Elenco fornitori OA → Tabella raggruppata per data consegna OA</span></div>' +
       '</div>' +
     '</div>';
 }
@@ -176,20 +186,26 @@ function filtraDettaglioCommessa() {
     gruppi.get(pos).push(r);
   });
 
-  let html = "";
-  Array.from(gruppi.keys()).sort((a, b) => a.localeCompare(b, "it", { numeric: true })).forEach(pos => {
+  const posOrd = Array.from(gruppi.keys()).sort((a, b) => a.localeCompare(b, "it", { numeric: true }));
+  if (!posOrd.length) { document.getElementById("boxDettaglio").innerHTML = "<p>Nessun risultato.</p>"; return; }
+
+  let html = '<div class="tbl-wrap"><table><thead><tr>' +
+    CAMPI_COMMESSA.map(c => '<th>' + c.replace("OA - ", "") + '</th>').join("") +
+    '</tr></thead><tbody>';
+
+  posOrd.forEach(pos => {
     const items = gruppi.get(pos);
-    html += '<div class="group-hdr"><span>Pos. ' + pos + '</span><span>' + (items[0]["OV - Descr. articolo"] || "").substring(0, 26) + '</span></div>';
+    const descOV = items[0]["OV - Descr. articolo"] || "";
+    html += '<tr class="grp-row"><td colspan="' + CAMPI_COMMESSA.length + '">Pos. ' + pos + ' — ' + descOV + '</td></tr>';
     items.forEach(r => {
-      html += '<div class="detail-card">';
-      CAMPI_COMMESSA.forEach(c => {
-        if (c !== "Note" && r[c]) html += '<div class="dc-row"><span class="dc-lbl">' + c.replace("OA - ", "") + '</span><span class="dc-val">' + r[c] + '</span></div>';
-      });
-      if (r["Note"]) html += '<div class="dc-note">📝 ' + r["Note"] + '</div>';
-      html += '</div>';
+      html += '<tr class="data-row">' + CAMPI_COMMESSA.map(c => {
+        const cls = c === "Note" ? ' class="td-note"' : (c === "OA - Descr. articolo" ? ' class="td-art"' : '');
+        return '<td' + cls + '>' + (r[c] || "") + '</td>';
+      }).join("") + '</tr>';
     });
   });
-  document.getElementById("boxDettaglio").innerHTML = html || "<p>Nessun risultato.</p>";
+  html += '</tbody></table></div>';
+  document.getElementById("boxDettaglio").innerHTML = html;
 }
 
 function renderListaFornitori() {
@@ -258,7 +274,7 @@ function filtraDettaglioFornitore() {
 
   const filtrati = window._righeForn.filter(r => {
     const dtVal = r["OA - Data cons. conf."] || "Senza Data";
-    return (!fData || dtVal === fData) && (!fComm || estraiCommessa(r["OV - Descr. commessa"]) === fComm) && (!q || CAMPI_FORNITORE.map(c => r[c] || "").join(" ").toLowerCase().includes(q));
+    return (!fData || dtVal === fData) && (!fComm || estraiCommessa(r["OV - Descr. commessa"]) === fComm) && (!q || (String(r["OV - Descr. commessa"]||"") + " " + CAMPI_FORNITORE.map(c => r[c] || "").join(" ")).toLowerCase().includes(q));
   });
 
   const gruppi = new Map();
@@ -268,25 +284,29 @@ function filtraDettaglioFornitore() {
     gruppi.get(dt).push(r);
   });
 
-  let html = "";
-  Array.from(gruppi.keys()).sort((a, b) => parseDataIT(a) - parseDataIT(b)).forEach(dt => {
+  const dateOrd = Array.from(gruppi.keys()).sort((a, b) => parseDataIT(a) - parseDataIT(b));
+  if (!dateOrd.length) { document.getElementById("boxDettForn").innerHTML = "<p>Nessun risultato.</p>"; return; }
+
+  let html = '<div class="tbl-wrap"><table><thead><tr><th>Rif. Commessa</th>' +
+    CAMPI_FORNITORE.map(c => '<th>' + c.replace("OA - ", "") + '</th>').join("") +
+    '</tr></thead><tbody>';
+
+  dateOrd.forEach(dt => {
     const items = gruppi.get(dt);
-    html += '<div class="group-hdr"><span>📅 Consegna OA: ' + dt + '</span><span>' + items.length + ' voci</span></div>';
+    html += '<tr class="grp-row"><td colspan="' + (CAMPI_FORNITORE.length + 1) + '">📅 Consegna OA: ' + dt + ' (' + items.length + ' voci)</td></tr>';
     items.forEach(r => {
-      html += '<div class="detail-card">';
-      html += '<div class="dc-row"><span class="dc-lbl">Rif. Commessa</span><span class="dc-val"><strong>' + estraiCommessa(r["OV - Descr. commessa"]) + '</strong> (' + (r["OV - Ragione sociale"] || "") + ')</span></div>';
-      CAMPI_FORNITORE.forEach(c => {
-        if (c !== "Note" && r[c]) html += '<div class="dc-row"><span class="dc-lbl">' + c.replace("OA - ", "") + '</span><span class="dc-val">' + r[c] + '</span></div>';
-      });
-      if (r["Note"]) html += '<div class="dc-note">📝 ' + r["Note"] + '</div>';
-      html += '</div>';
+      const rifCompleto = (r["OV - Descr. commessa"] || "") + (r["OV - Ragione sociale"] ? " — " + r["OV - Ragione sociale"] : "");
+      html += '<tr class="data-row"><td><strong>' + rifCompleto + '</strong></td>' + CAMPI_FORNITORE.map(c => {
+        const cls = c === "Note" ? ' class="td-note"' : (c === "OA - Descr. articolo" ? ' class="td-art"' : '');
+        return '<td' + cls + '>' + (r[c] || "") + '</td>';
+      }).join("") + '</tr>';
     });
   });
-  document.getElementById("boxDettForn").innerHTML = html || "<p>Nessun risultato.</p>";
+  html += '</tbody></table></div>';
+  document.getElementById("boxDettForn").innerHTML = html;
 }
 
 renderHome();
 </script>
 </body>
 </html>
-
